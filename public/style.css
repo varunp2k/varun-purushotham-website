@@ -30,7 +30,7 @@ strong{font-weight:620;color:var(--ink)}
 h2{font-size:clamp(32px,3vw,46px);letter-spacing:-.06em;font-weight:560;line-height:1}
 h3{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.045em;font-weight:570;margin-bottom:12px}
 h3 a{font:inherit}
-article{max-width:740px}
+article,.personal-note{max-width:740px}
 article+article{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
 article .label{margin-bottom:14px;color:#a73b11}
 article>a{display:inline-block;margin-top:18px}
