@@ -12,14 +12,14 @@ For the design review only, serve public on port 4317 and open /ideas.html or /c
 
 The warm palette draws from the Mistral reference in https://github.com/voltagent/awesome-design-md. Inter and IBM Plex Mono are self-hosted with their licenses in public/fonts.
 
-## Deploy to production
+## Deploy locally with Wrangler
 
-Publishing is manual. Pushes and merges do not deploy.
+Publishing is manual. GitHub pushes and merges do not deploy the site.
 
-1. Open [Actions → Deploy website](https://github.com/varunp2k/varun-purushotham-website/actions/workflows/deploy.yml).
-2. Choose **Run workflow**, select **master**, and click **Run workflow**.
-3. Check the run for the build, upload and live verification results.
+Use Node.js 24 and run these commands from the repository root. Check your local Cloudflare login with `npx wrangler@4.85.0 whoami`. If needed, sign in with `npx wrangler@4.85.0 login` and select the account that owns the Pages project. No deployment credentials are needed in GitHub.
 
-The workflow checks the production files and internal links, uploads `build/` to the existing Cloudflare Pages project `varun-purushotham`, then compares the [live homepage](https://www.varunpurushotham.com/) with the build. If only live verification fails, check the public site before retrying because the upload may already have succeeded.
+From the version you want to publish, run the following in PowerShell 7 or Bash.
 
-GitHub's `production` environment is restricted to the `master` branch. It holds the `CLOUDFLARE_ACCOUNT_ID` variable and the `CLOUDFLARE_API_TOKEN` secret. To rotate the secret, replace it with a token that has **Cloudflare Pages → Edit** on the hosting account and run the workflow to verify access.
+    node build.mjs && node verify.mjs && npx wrangler@4.85.0 pages deploy build --project-name varun-purushotham --branch master && node verify.mjs --live
+
+This checks the production files and internal links, uploads `build/` to Cloudflare Pages, then compares the [live homepage](https://www.varunpurushotham.com/) with the local build. If only the last check fails, rerun `node verify.mjs --live` before uploading again.
