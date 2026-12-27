@@ -33,6 +33,7 @@ h3 a{font:inherit}
 article,.personal-note{max-width:740px}
 article+article{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
 article .label{margin-bottom:14px;color:#a73b11}
+#reformer p{text-wrap:pretty}
 article>a{display:inline-block;margin-top:18px}
 p a,article>a{text-decoration:underline;text-underline-offset:4px;font-size:inherit}
 footer{border-top:1px solid var(--line);padding:60px 0;gap:24px;flex-wrap:wrap}
