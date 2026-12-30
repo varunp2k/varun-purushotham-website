@@ -22,4 +22,10 @@ From the version you want to publish, run the following in PowerShell 7 or Bash.
 
     node build.mjs && node verify.mjs && npx wrangler@4.85.0 pages deploy build --project-name varun-purushotham --branch master && node verify.mjs --live
 
-This checks the production files and internal links, uploads `build/` to Cloudflare Pages, then compares the [live homepage](https://www.varunpurushotham.com/) with the local build. If only the last check fails, rerun `node verify.mjs --live` before uploading again.
+This checks the production files and internal links, uploads `build/` to Cloudflare Pages, then checks both live addresses, the sitemap, the robots directive and the sharing image. The comparison accounts for Cloudflare’s email masking and analytics script. If only the last check fails, rerun `node verify.mjs --live` before uploading again.
+
+## Search and sharing
+
+The [www homepage](https://www.varunpurushotham.com/) is the canonical URL. Keep its public Google Search Console verification tag in `public/index.html` when updating the metadata. The sitemap lists only the homepage. Its sections use fragment links.
+
+The 1200 × 630 preview in `public/share.png` uses the site's logo, fonts and desk illustration. Update it alongside any change to the name or job title. Cloudflare provides Web Analytics at the edge. No analytics credentials or tracking scripts are needed in this repository.
